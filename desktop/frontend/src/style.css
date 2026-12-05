@@ -611,3 +611,96 @@ h1 {
     width: 100%;
     height: 42px;
 }
+.source-video-container {
+    width: 100%;
+    background: #090a0e;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.source-video-container video {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+}
+
+.timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.timeline-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-heading strong {
+    color: #eeeef5;
+    font-size: 13px;
+}
+
+.timeline-heading span {
+    color: #9293a3;
+    font-size: 11px;
+}
+
+.range-slider {
+    position: relative;
+    height: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.range-slider input {
+    position: absolute;
+    width: 100%;
+    margin: 0;
+    pointer-events: none;
+    appearance: none;
+    background: transparent;
+}
+
+.range-slider input::-webkit-slider-runnable-track {
+    height: 5px;
+    background: #41414e;
+    border-radius: 10px;
+}
+
+.range-slider input::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #a78bfa;
+    border: 3px solid #eee8ff;
+    cursor: grab;
+    margin-top: -6px;
+}
+
+.trim-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.trim-values > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.trim-values label {
+    color: #aaaaba;
+    font-size: 12px;
+}
+
+.trim-values input {
+    width: 100%;
+    box-sizing: border-box;
+}

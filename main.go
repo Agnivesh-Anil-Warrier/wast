@@ -1,6 +1,7 @@
 package main
 
 import (
+	"audio-sticker-studio/whatsapp"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/binary"
@@ -420,8 +421,8 @@ func createStickerMetadata(audioPath string) (StickerMetadata, error) {
 
 	metadata := StickerMetadata{
 		StickerPackID:        "audio-sticker-studio",
-		StickerPackName:      "Audio Sticker Studio",
-		StickerPackPublisher: "Local User",
+		StickerPackName:      "Maximillion",
+		StickerPackPublisher: "Crawford",
 		Emojis:               []string{"🔊"},
 		SoundSHA256:          audioHash,
 	}
@@ -432,8 +433,8 @@ func createStickerMetadata(audioPath string) (StickerMetadata, error) {
 func transcodeAudio(inputPath, outputPath string, start, duration float64) error {
 	args := []string{
 		"-y",
-		"-ss", strconv.FormatFloat(start, 'f', 3, 64),
 		"-i", inputPath,
+		"-ss", strconv.FormatFloat(start, 'f', 3, 64),
 		"-t", strconv.FormatFloat(duration, 'f', 3, 64),
 		"-vn",
 		"-map", "0:a:0",
@@ -801,8 +802,8 @@ func extractVideoFrames(videoPath string, outputPath string, start float64, dura
 
 	args := []string{
 		"-y",
-		"-ss", strconv.FormatFloat(start, 'f', 3, 64),
 		"-i", videoPath,
+		"-ss", strconv.FormatFloat(start, 'f', 3, 64),
 		"-t", strconv.FormatFloat(duration, 'f', 3, 64),
 		"-an",
 		"-vf", "fps=12,scale=512:512:force_original_aspect_ratio=decrease,pad=512:512:(ow-iw)/2:(oh-ih)/2",
@@ -891,7 +892,7 @@ func verifyGeneratedVideoSticker(audioPath, stickerPath string) error {
 func main() {
 	// WhatsApp connection command.
 	if len(os.Args) == 2 && os.Args[1] == "connect" {
-		if err := runWhatsAppConnection(); err != nil {
+		if err := whatsapp.RunWhatsAppConnection(); err != nil {
 			fmt.Println("WhatsApp connection failed:", err)
 			os.Exit(1)
 		}
@@ -938,7 +939,7 @@ func main() {
 			os.Exit(1)
 		}
 
-		if err := runWhatsAppSend(
+		if err := whatsapp.RunWhatsAppSend(
 			os.Args[2],
 			os.Args[3],
 			os.Args[4],

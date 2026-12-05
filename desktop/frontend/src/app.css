@@ -52,3 +52,63 @@
     border: none;
     background-color: rgba(255, 255, 255, 1);
 }
+.whatsapp-panel {
+    margin-top: 22px;
+    padding: 20px;
+    border: 1px solid var(--border-color, #303640);
+    border-radius: 14px;
+    background: var(--card-background, #171d27);
+}
+
+.whatsapp-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.whatsapp-heading h2 {
+    margin: 5px 0 0;
+    font-size: 19px;
+}
+
+.whatsapp-status {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(100, 160, 120, 0.15);
+}
+
+.whatsapp-connect {
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+.whatsapp-recipient {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin: 16px 0;
+}
+
+.whatsapp-recipient input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #454d5a;
+    border-radius: 8px;
+    background: #10151d;
+    color: inherit;
+}
+
+.whatsapp-recipient small,
+.whatsapp-message {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.whatsapp-panel button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
